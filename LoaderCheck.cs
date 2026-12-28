@@ -1,6 +1,7 @@
 #nullable disable
 using System;
 using System.Diagnostics;
+using System.Reflection;
 using System.Runtime.InteropServices;
 using System.Threading;
 using MelonLoader;
@@ -25,8 +26,14 @@ namespace MelonLoaderCheck
 
     internal static class LoaderCheck
     {
-        /// <summary>The oldest MelonLoader the mod supports.</summary>
-        private static readonly Version Minimum = new Version(0, 7, 3);
+        /// <summary>The oldest MelonLoader a mod supports when it names no minimum of its own.</summary>
+        private static readonly Version DefaultMinimum = new Version(0, 7, 3);
+
+        // [assembly: AssemblyMetadata("MelonLoaderCheck.Minimum", "0.7.5")] raises it for one mod.
+        private const string MinimumKey = "MelonLoaderCheck.Minimum";
+
+        /// <summary>The oldest MelonLoader this mod supports.</summary>
+        private static Version Minimum = DefaultMinimum;
 
         /// <summary>The installer that MelonLoader's own README links.</summary>
         private const string DownloadPage = "https://github.com/LavaGang/MelonLoader.Installer/releases/latest";
@@ -55,6 +62,7 @@ namespace MelonLoaderCheck
             _ran = true;
             try
             {
+                Minimum = ReadMinimum();
                 Version found = typeof(MelonMod).Assembly.GetName().Version;
                 if (found == null || found >= Minimum) return;
                 if (AppDomain.CurrentDomain.GetData(ShownKey) != null) return;
@@ -68,6 +76,14 @@ namespace MelonLoaderCheck
             {
                 MelonLogger.Error("[LoaderCheck] the MelonLoader version check failed: " + e);
             }
+        }
+
+        private static Version ReadMinimum()
+        {
+            foreach (AssemblyMetadataAttribute entry in typeof(LoaderCheck).Assembly.GetCustomAttributes<AssemblyMetadataAttribute>())
+                if (entry.Key == MinimumKey && Version.TryParse(entry.Value, out Version own))
+                    return own;
+            return DefaultMinimum;
         }
 
         private static void PrintBlock(string have)
