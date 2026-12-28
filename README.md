@@ -18,7 +18,11 @@ The mods keep loading. Nothing gets disabled. If MelonLoader is new enough, noth
 ## Add it to your mod
 
 1. Copy [`LoaderCheck.cs`](LoaderCheck.cs) into your project.
-2. Set `Minimum` to the oldest MelonLoader your mod supports. The default is 0.7.3.
+2. Does your mod need more than MelonLoader 0.7.3, the default? Then add this line to your code, with your version:
+
+   ```csharp
+   [assembly: System.Reflection.AssemblyMetadata("MelonLoaderCheck.Minimum", "0.7.5")]
+   ```
 
 You don't call anything. The file puts an attribute on your assembly, and MelonLoader runs it while it reads your mod's info. Everything in it is `internal`, so it doesn't clash with other mods that use it.
 
