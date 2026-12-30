@@ -2,6 +2,8 @@
 
 > 🛟 **Need help or found a bug?** Get support at [support.doodesch.de/loadercheck](https://support.doodesch.de/loadercheck).
 
+📖 **Documentation:** [docs.doodesch.de/mods/loadercheck/](https://docs.doodesch.de/mods/loadercheck/)
+
 > One C# file for your MelonLoader mod. Players on an old MelonLoader get a notice they can't miss, instead of a mod that quietly doesn't work.
 
 ## What the player sees
